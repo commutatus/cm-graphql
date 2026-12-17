@@ -64,6 +64,32 @@ mount CmGraphql::Engine => "/cm-graphql"
 
 And you are done, you can test out the pagination.
 
+## File uploads
+
+Include `Attachable` in a model to attach base64 files sent as `AttachmentInput`.
+
+```ruby
+class Document < ApplicationRecord
+  include Attachable
+
+  has_one_attached :scan
+
+  def self.attachment_types = %i[scan]
+  def self.attachment_max_size = 10.megabytes
+  def self.attachment_content_types(attachment_type) = %w[image/png application/pdf]
+end
+```
+
+| Class method                                | Default  | Description                                                                                        |
+| ------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------- |
+| `attachment_types`                          | Required | The attachments that can be set through `<name>_file`                                              |
+| `attachment_max_size`                       | 25 MB    | The largest file accepted, after decoding                                                          |
+| `attachment_content_types(attachment_type)` | `nil`    | The content types accepted, checked against the file's own contents. `nil` accepts every type |
+
+A file that is not a valid data URI, is too large or has another type raises `ActiveRecord::RecordInvalid` with an error on the attachment.
+
+Versions before 0.0.18 wrote the upload to `tmp/` under the filename sent by the client, which let it overwrite and delete other files. Update to 0.0.18 or later.
+
 ## Explaination on how this works.
 
 1. Kaminari Gem has `page` and `per` methods. These methods are used to set the page no and records per page of a model.

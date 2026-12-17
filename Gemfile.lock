@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    cm-graphql (0.0.14)
+    cm-graphql (0.0.18)
       graphiql-rails (>= 1.9)
       graphql (>= 2.2.5)
       graphql-rails_logger (>= 1.2.4)
@@ -91,6 +91,7 @@ GEM
     loofah (2.24.0)
       crass (~> 1.0.2)
       nokogiri (>= 1.12.0)
+    marcel (1.2.1)
     minitest (5.25.5)
     nokogiri (1.18.8-arm64-darwin)
       racc (~> 1.4)
@@ -158,9 +159,11 @@ PLATFORMS
   arm64-darwin-22
   arm64-darwin-23
   arm64-darwin-24
+  arm64-darwin-25
 
 DEPENDENCIES
   cm-graphql!
+  marcel
   rspec (~> 3.12)
 
 BUNDLED WITH
