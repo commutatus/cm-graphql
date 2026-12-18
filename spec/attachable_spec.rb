@@ -2,6 +2,7 @@
 
 require 'active_record'
 require 'active_support/all'
+require 'base64'
 require 'marcel'
 require 'tmpdir'
 require_relative '../app/models/concerns/attachable'
@@ -71,6 +72,14 @@ RSpec.describe Attachable do
 
     expect { record.save_attachment }.to raise_error(ActiveRecord::RecordInvalid)
     expect(record.errors.full_messages).to eq(['Scan is too large'])
+  end
+
+  it 'defaults the size limit to 1 GB and uses one set in a parent class' do
+    expect(model.attachment_max_size).to eq(1.gigabyte)
+
+    parent = Class.new { def self.attachment_max_size = 4 }
+    child = Class.new(parent) { include Attachable }
+    expect(child.attachment_max_size).to eq(4)
   end
 
   it 'checks the real type of a file against the allowed types' do
